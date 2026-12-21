@@ -3,7 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+<script>
+  function playGifFullscreen() {
+    // Prevent creating duplicate overlays
+    if (document.getElementById('fullscreen-gif-overlay')) return;
 
+    const overlay = document.createElement('div');
+    overlay.id = 'fullscreen-gif-overlay';
+    overlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      z-index: 2147483647;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    `;
+
+    const img = document.createElement('img');
+    img.src = 'images/ra.gif';
+    // Use 'cover' to fill the entire screen (may crop edges) or 'contain' to show the whole GIF
+    img.style.cssText = `
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    `;
+
+    overlay.appendChild(img);
+    document.body.appendChild(overlay);
+
+    // Trigger true browser fullscreen if permitted
+    if (overlay.requestFullscreen) {
+      overlay.requestFullscreen().catch(() => {});
+    } else if (overlay.webkitRequestFullscreen) {
+      overlay.webkitRequestFullscreen();
+    }
+  }
+
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    alert("Nice try! No source code for you.");
+    playGifFullscreen();
+  });
+
+  document.onkeydown = function (e) {
+    if (
+      e.keyCode == 123 ||
+      (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) ||
+      (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) ||
+      (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) ||
+      (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))
+    ) {
+      alert("Keyboard shortcuts are disabled here!");
+      playGifFullscreen();
+      return false;
+    }
+  };
+
+  setInterval(function () {
+    debugger;
+  }, 100);
+</script>
 
 
     <title>Web2Logic - Your online vision. Made real</title>
@@ -540,7 +604,7 @@
                             <div class="contact-icon"><img src="images/a.png" width="30" height="30" alt="" /></div>
                             <div class="contact-details">
                                 <h4>Email</h4>
-                                <p><a style="color:aqua" href="mailto:mepv2015@hotmail.com">web<sup>2</sup>logic</a></p>
+                                <p><a style="color:aqua" href="contact.html">web<sup>2</sup>logic</a></p>
                             </div>
                         </div>
                         <div class="contact-item">
