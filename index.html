@@ -586,7 +586,48 @@
               <div class="contact-grid">
                   <div class="contact-form">
                     <div class="form-group">
-                      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d779.3827722307761!2d-66.10937017031242!3d18.410700443753424!2m3!1f0!2f39.23562565361212!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x8c03690508a167a7%3A0xd8a4e6c5cec96c34!2sRegus%20-%20San%20Juan%20Metro%20Office%20Park!5e1!3m2!1ses-419!2spr!4v1797810894469!5m2!1ses-419!2spr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                     <style>
+  .mapa-marco-fucsia-violeta {
+    position: relative;
+    padding: 6px; /* Espacio transparente entre la línea y el mapa */
+    border-radius: 14px;
+    background: transparent;
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.35), 0 0 16px rgba(138, 43, 226, 0.3);
+  }
+
+  .mapa-marco-fucsia-violeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 2px; /* Grosor de la línea */
+    background: linear-gradient(90deg, #FF00FF, #8A2BE2);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .mapa-marco-fucsia-violeta iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 8px;
+  }
+</style>
+
+<div class="mapa-marco-fucsia-violeta">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d779.3827722307761!2d-66.10937017031242!3d18.410700443753424!2m3!1f0!2f39.23562565361212!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x8c03690508a167a7%3A0xd8a4e6c5cec96c34!2sRegus%20-%20San%20Juan%20Metro%20Office%20Park!5e1!3m2!1ses-419!2spr!4v1797810894469!5m2!1ses-419!2spr"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</div>
                       </div>
                       <button type="submit" class="submit-btn">Guaynabo PR. 00968</button> 
                     </div>
